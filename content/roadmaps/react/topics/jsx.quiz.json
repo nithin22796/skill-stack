@@ -1,0 +1,12 @@
+[
+  {
+    "question": "What does JSX compile down to?",
+    "options": ["HTML strings", "React.createElement calls", "A separate templating language", "CSS-in-JS"],
+    "correct": 1
+  },
+  {
+    "question": "How do you embed a JavaScript expression inside JSX?",
+    "options": ["Double curly braces {{ }}", "Single curly braces { }", "Square brackets [ ]", "Percent signs %% %%"],
+    "correct": 1
+  }
+]

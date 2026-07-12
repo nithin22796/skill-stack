@@ -1,0 +1,12 @@
+[
+  {
+    "question": "What does useState return?",
+    "options": ["A single value", "A pair: current value and a setter function", "A promise", "A class instance"],
+    "correct": 1
+  },
+  {
+    "question": "Where can hooks NOT be called from?",
+    "options": ["The top level of a function component", "Inside a conditional or loop", "A custom hook", "Another hook"],
+    "correct": 1
+  }
+]
