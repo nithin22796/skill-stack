@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Download, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProgressStore } from "@/lib/progress-store";
 
@@ -37,23 +38,38 @@ export function ProgressTransfer() {
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex gap-2">
-        <Button variant="outline" onClick={handleDownload}>
-          Download progress
-        </Button>
-        <Button variant="outline" onClick={() => fileInputRef.current?.click()}>
-          Upload progress
-        </Button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="application/json"
-          className="hidden"
-          onChange={handleUpload}
-        />
-      </div>
-      {error && <p className="text-sm text-destructive">{error}</p>}
+    <div className="relative flex items-center gap-1 rounded-full border bg-background p-1">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        title="Download progress"
+        aria-label="Download progress"
+        onClick={handleDownload}
+      >
+        <Download className="size-4" />
+      </Button>
+      <div className="h-4 w-px bg-border" />
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        title="Upload progress"
+        aria-label="Upload progress"
+        onClick={() => fileInputRef.current?.click()}
+      >
+        <Upload className="size-4" />
+      </Button>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="application/json"
+        className="hidden"
+        onChange={handleUpload}
+      />
+      {error && (
+        <p className="absolute top-full right-0 mt-2 w-56 rounded-md border bg-destructive/10 px-2.5 py-1.5 text-xs text-destructive shadow-sm">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

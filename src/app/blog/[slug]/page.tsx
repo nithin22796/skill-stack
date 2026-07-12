@@ -15,11 +15,11 @@ export default async function BlogPostPage({
   const post = await getBlogPost(slug);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="mx-auto flex max-w-2xl flex-col gap-6">
       <TrackView event={{ type: "blog_read", postId: slug }} />
       <div>
         <p className="text-sm text-muted-foreground">{post.date}</p>
-        <h1 className="text-2xl font-bold">{post.title}</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{post.title}</h1>
       </div>
       <CodeHighlighter>
         <div

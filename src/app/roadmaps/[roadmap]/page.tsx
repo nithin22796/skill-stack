@@ -18,10 +18,10 @@ export default async function RoadmapPage({
   );
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="mx-auto flex max-w-2xl flex-col gap-8">
       <TrackView event={{ type: "roadmap_view", roadmapId: roadmapSlug }} />
       <div>
-        <h1 className="text-2xl font-bold">{roadmap.title}</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{roadmap.title}</h1>
         <p className="mt-2 text-muted-foreground">{roadmap.description}</p>
       </div>
       <RoadmapTopicList roadmapSlug={roadmapSlug} topics={topics} />
